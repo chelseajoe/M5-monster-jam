@@ -3,18 +3,6 @@
 A music game made from the monsters that class 5/11 drew and recorded in Unit 5 ("Who Are You?").
 Drop monsters onto an island or stage. Each one says hello in its real voice, then joins the song in tune.
 
-## Play it
-
-Open `index.html` in Chrome, Edge or Safari. Everything (drawings, voices, fonts) is inside that one file,
-so it also works offline once it has loaded.
-
-## Put it online with GitHub Pages
-
-1. Create a new repository and upload `index.html`, `README.md` and `.nojekyll`.
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**, pick `main` and `/ (root)`, then **Save**.
-4. After a minute or two the game is live at `https://<your-username>.github.io/<repository-name>/`.
-
 ## What's inside
 
 - 33 monsters with their drawings, worksheet info and cleaned voice recordings
