@@ -135,6 +135,53 @@ button{cursor:pointer}
 .pin{display:flex;gap:.5em;align-items:center;flex-wrap:wrap}
 .pin input{border:.15em solid #2F2A33;border-radius:.6em;padding:.35em .6em;font-size:1.3em;width:7em;text-align:center;letter-spacing:.2em}
 .cap{font-family:var(--hand);color:var(--muted);font-size:1rem;margin:0;text-align:center}
+.rotate{display:none;position:fixed;inset:0;z-index:100;background:#CFEFFF;align-items:center;justify-content:center;padding:1.5em;text-align:center}
+.rotcard{background:#FFFDF6;border:3px solid #2F2A33;border-radius:20px;box-shadow:0 5px 0 #2F2A33;padding:1.2em 1.4em;max-width:20em}
+.rotcard h2{font-family:var(--title);font-weight:400;font-size:1.6rem;margin:.3em 0 .2em}
+.rotcard p{font-family:var(--hand);font-size:1.15rem;margin:0 0 .9em}
+.rotcard svg{animation:tilt 2s ease-in-out infinite;transform-origin:50% 50%}
+@keyframes tilt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse){ :root:not(.portrait-ok) .rotate{display:flex} }
+/* phones held sideways: everything on one screen */
+@media (orientation: landscape) and (max-height: 520px){
+  html,body{height:100%}
+  body{padding:0;overflow:hidden}
+  .app{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;font-size:9.5px;border:0;border-radius:0;box-shadow:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:.35em .6em 0}
+  .top{flex-wrap:nowrap;overflow-x:auto;gap:.35em;margin-bottom:.25em;scrollbar-width:none}
+  .top::-webkit-scrollbar,.row2::-webkit-scrollbar,.tokens::-webkit-scrollbar{display:none}
+  .top > *,.tbtns > *{flex:0 0 auto}
+  .tbtns{display:contents}
+  .top .spacer{display:none}
+  .isles{flex-wrap:nowrap;order:5}
+  .top,.row2{flex:0 0 auto}
+  .logo{font-size:1.45em}
+  .btn{padding:.2em .7em;font-size:1.15em}.btn.big{font-size:1.25em;padding:.25em 1em}
+  .row2{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;align-items:center;gap:.4em;scrollbar-width:none}
+  .row2 > *{flex:0 0 auto}
+  .songs{flex-wrap:nowrap}
+  .songcard{padding:.1em .6em .15em;font-size:.95em}
+  .vibe{grid-template-columns:auto 8em;padding:.15em .5em}.vibe small{display:none}
+  .dots{display:none}.sec{min-height:0;font-size:1em;margin:0}
+  .island{flex:1 1 auto;height:auto;min-height:6em;margin:.3em -.6em 0}
+  .imon{width:6.4em}.imon .mon .fig{height:6em}.imon .mon .fig img{max-height:6em}
+  .spots{min-height:0;padding:.4em 0 .6em;flex:1 1 auto}
+  .spot{min-height:0}.mon .fig{height:7em}.mon .fig img{max-height:7em}
+  .tray{flex:0 0 auto;padding:.3em .6em .4em}
+  .missionbar{flex-wrap:nowrap;margin-bottom:.3em;gap:.35em}
+  .mission{min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.15em .6em}
+  .missionbar .btn{font-size:1.05em}
+  .trayhead{margin-bottom:.3em;flex-wrap:nowrap}
+  .trayhead h2{display:none}
+  #filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  #filters > *{flex:0 0 auto}
+  .tokens{display:flex;overflow-x:auto;gap:.4em;padding-bottom:.2em}
+  .tok{flex:0 0 5.4em;padding:.25em .2em}
+  .tok .ph{width:3.3em;height:3.3em}
+  .combos{display:none}
+  .ov{padding:.3em}.panel{max-height:100%;padding:.7em .9em}
+  .start{padding:2%}.startcard{padding:.8em 1.2em}.startcard h2{font-size:2em}
+}
 .island{position:relative;z-index:2;height:26em;margin:.4em -1.2em 0;border-top:.2em solid #2F2A33;overflow:hidden}
 .island[hidden]{display:none}
 .isvg{position:absolute;inset:0;width:100%;height:100%}
@@ -185,22 +232,22 @@ button{cursor:pointer}
 .stage.bonus .mon .fig img{filter:drop-shadow(0 0 .5em #FFE07A) drop-shadow(0 .3em 0 rgba(47,42,51,.25))}
 .filters{display:flex;gap:.35em;flex-wrap:wrap;margin-bottom:.7em}
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(17em,1fr));gap:1.2em 1em;max-height:62vh;overflow:auto;padding:1em .4em .6em}
-.bcard{position:relative;display:flex;flex-direction:column;gap:.35em;background:#FFFDF6;border:.18em solid #2F2A33;border-radius:1.3em 1em 1.2em 1.1em;padding:.8em .85em .9em;box-shadow:0 .3em 0 color-mix(in srgb,var(--wc) 70%,#2F2A33);transform:rotate(var(--tilt));transition:transform .15s}
+.bcard{position:relative;display:flex;flex-direction:column;gap:.35em;background:#FFFDF6;border:.18em solid #2F2A33;border-radius:1.3em 1em 1.2em 1.1em;padding:.8em .85em .9em;box-shadow:0 .3em 0 var(--wc);box-shadow:0 .3em 0 color-mix(in srgb,var(--wc) 70%,#2F2A33);transform:rotate(var(--tilt));transition:transform .15s}
 .bcard:hover{transform:rotate(0) translateY(-.2em)}
-.tape{position:absolute;top:-.75em;left:50%;width:4.6em;height:1.3em;transform:translateX(-50%) rotate(-3deg);background:color-mix(in srgb,var(--wc) 45%,#FFF3C4);border:.12em solid rgba(47,42,51,.35);opacity:.9}
+.tape{position:absolute;top:-.75em;left:50%;width:4.6em;height:1.3em;transform:translateX(-50%) rotate(-3deg);background:var(--wc);background:color-mix(in srgb,var(--wc) 45%,#FFF3C4);border:.12em solid rgba(47,42,51,.35);opacity:.9}
 .bhead{display:flex;align-items:center;justify-content:space-between;gap:.4em}
 .bhead h3{font-family:var(--title);font-weight:400;font-size:1.45em;margin:0;line-height:1}
 .bw{background:var(--wc);color:#fff;font-weight:800;font-size:.78em;border:.13em solid #2F2A33;border-radius:99px;padding:.1em .6em;box-shadow:0 .12em 0 #2F2A33;white-space:nowrap}
 .bart{position:relative;height:9.5em;display:grid;place-items:center}
-.bblob{position:absolute;inset:.4em 1.6em;border-radius:46% 54% 50% 50% / 55% 45% 55% 45%;background:color-mix(in srgb,var(--wc) 22%,#FFFDF6);border:.14em dashed color-mix(in srgb,var(--wc) 65%,#2F2A33)}
+.bblob{position:absolute;inset:.4em 1.6em;border-radius:46% 54% 50% 50% / 55% 45% 55% 45%;background:var(--wc);background:color-mix(in srgb,var(--wc) 22%,#FFFDF6);border:.14em dashed var(--wc);border:.14em dashed color-mix(in srgb,var(--wc) 65%,#2F2A33)}
 .bart img{position:relative;max-width:85%;max-height:9em;filter:drop-shadow(0 .25em 0 rgba(47,42,51,.22));transform:rotate(-2deg)}
 .bby{font-family:var(--hand);font-size:1.1em;color:#6B6472;text-align:center}
 .bby b{color:#2F2A33;font-weight:700}
 .btags{display:flex;gap:.3em;flex-wrap:wrap;justify-content:center}.btags > span{font-size:.75em;font-weight:800;border:.12em solid #2F2A33;border-radius:99px;padding:.08em .55em;background:#fff}
 .bsec{background:#fff;border:.13em solid #2F2A33;border-radius:.9em;padding:.4em .6em .45em}
-.bsec b{display:block;font-size:.72em;font-weight:800;color:color-mix(in srgb,var(--wc) 75%,#2F2A33)}
+.bsec b{display:block;font-size:.72em;font-weight:800;color:var(--wc);color:color-mix(in srgb,var(--wc) 75%,#2F2A33)}
 .bsec p{margin:.1em 0 0;font-family:var(--hand);font-size:1.08em;line-height:1.2}
-.bfact{background:color-mix(in srgb,#FFD86B 28%,#fff)}
+.bfact{background:#FFD86B;background:color-mix(in srgb,#FFD86B 28%,#fff)}
 .bsound{display:flex;align-items:center;gap:.5em}
 .bsound > span{background:#fff;border:.13em solid #2F2A33;border-radius:1em;padding:.15em .7em;font-family:var(--hand);font-size:1.15em}
 .bplay{width:2.4em;height:2.4em;border-radius:50%;border:.15em solid #2F2A33;background:var(--wc);color:#fff;display:grid;place-items:center;box-shadow:0 .15em 0 #2F2A33;padding:0;flex:0 0 auto}
@@ -313,6 +360,7 @@ button{cursor:pointer}
     <div class="combos" id="combos" aria-label="Combos"></div>
   </section>
   <div class="start" id="start"><div class="startcard"><h2>Monster Jam</h2><p>Each monster says hello in its real voice, then its sound gets chopped into beats, bass, melodies and choirs, all in tune.</p><div class="bar"><i id="warmbar"></i></div><p id="warmmsg" aria-live="polite">Loading…</p><button class="btn big" id="startBtn" type="button" hidden>▶ Start</button></div></div>
+  <div class="rotate" id="rotate" role="dialog" aria-label="Turn your phone sideways"><div class="rotcard"><svg viewBox="0 0 120 90" width="120" height="90" aria-hidden="true"><rect x="38" y="8" width="44" height="74" rx="8" fill="#FFFDF6" stroke="#2F2A33" stroke-width="4"/><circle cx="60" cy="72" r="3.5" fill="#2F2A33"/><path d="M92 30a32 32 0 0 1 4 30" fill="none" stroke="#E84A8A" stroke-width="4" stroke-linecap="round"/><path d="M90 58l6 4 3-7" fill="none" stroke="#E84A8A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Turn your phone sideways</h2><p>Monster Jam works best in landscape.</p><button class="btn" id="rotAnyway" type="button">Play this way anyway</button></div></div>
   <div class="ov" id="ov" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 </div>
 
@@ -511,7 +559,7 @@ iconize(document.body);
 /* ---------- storage: IndexedDB keeps edits + uploaded sounds on this device ---------- */
 const DB = (() => {
   let p = null;
-  const open = () => p || (p = new Promise((res) => { try { const r = indexedDB.open("monster-jam-511-v23", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch(e){ res(null); } }));
+  const open = () => p || (p = new Promise((res) => { try { const r = indexedDB.open("monster-jam-511-v24", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch(e){ res(null); } }));
   const tx = async (mode, fn) => { const db = await open(); if (!db) return null; return new Promise(res => { try { const t = db.transaction("kv", mode), s = t.objectStore("kv"), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => res(null); } catch(e){ res(null); } }); };
   return { get: k => tx("readonly", s => s.get(k)), set: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k)) };
 })();
@@ -528,6 +576,19 @@ const saveEdits = () => DB.set("edits", EDITS);
 
 /* ---------- audio setup ---------- */
 let ctx = null, master = null, out = null, bandBus = null, choirBus = null, choirPump = null, ROLEBUS = {}, revIn = null, dlyIn = null, recDest = null;
+let unlocked_ = false;
+function unlockIOSAudio(){
+  if (unlocked_) return; unlocked_ = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch(e){}
+  try { // a silent looping <audio> switches iPhones to media playback, so the ring/silent switch can't mute the game
+    const sr = 8000, n = sr, buf = new ArrayBuffer(44 + n*2), v = new DataView(buf), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    w(0, "RIFF"); v.setUint32(4, 36 + n*2, true); w(8, "WAVE"); w(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true); v.setUint32(28, sr*2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n*2, true);
+    const a = new Audio(URL.createObjectURL(new Blob([buf], {type:"audio/wav"}))); a.loop = true; a.setAttribute("playsinline", ""); a.volume = .01; const p = a.play(); if (p && p.catch) p.catch(() => {});
+  } catch(e){}
+}
+function wakeAudio(){ if (ctx && ctx.state !== "running") { try { ctx.resume(); } catch(e){} } }
+document.addEventListener("visibilitychange", () => { if (!document.hidden) wakeAudio(); });
+["touchend","pointerup","click","keydown"].forEach(ev => document.addEventListener(ev, wakeAudio, {passive:true}));
 function ensureCtx(){
   if (!ctx){
     ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -553,7 +614,7 @@ function ensureCtx(){
     dlyIn = ctx.createGain(); dlyIn.gain.value = .22; const dl = ctx.createDelay(1), fb = ctx.createGain(); fb.gain.value = .32; const lp = ctx.createBiquadFilter(); lp.frequency.value = 2600;
     dlyIn.connect(dl); dl.connect(lp); lp.connect(fb); fb.connect(dl); lp.connect(master); dlyIn._d = dl;
   }
-  if (ctx.state === "suspended") ctx.resume();
+  if (ctx.state !== "running") ctx.resume();
 }
 const b64ToBuf = uri => { const bin = atob(uri.split(",")[1]), u8 = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i); return u8.buffer; };
 const decode = ab => new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej));
@@ -679,8 +740,8 @@ function slotPlan(s, k){
 
 /* ---------- state ---------- */
 const S = {isle:ISLES[0], songK:{}, songsOpen:new Set(ISLES.map(I => SONGS[I.k][0].k)), slots:Array(SPOTS).fill(null), playing:false, band:true, song:false, filter:"all", combos:new Set(), recipes:new Set(), missions:new Set(), dice:0, stars:0, bonus:null, view:"island", tempo:"fast", lead:true, grown:12};
-try { const v = JSON.parse(localStorage.getItem("monster-jam-511-v23") || "null"); if (v){ if (ISLE[v.isle]) S.isle = ISLE[v.isle]; if (v.songK && typeof v.songK === "object") S.songK = v.songK; ["songsOpen","recipes","missions"].forEach(f => { if (Array.isArray(v[f])) v[f].forEach(x => S[f].add(String(x))); }); S.dice = +v.dice || 0; S.stars = +v.stars || 0; if (v.view === "stage" || v.view === "island") S.view = v.view; if (TEMPOS[v.tempo]) S.tempo = v.tempo; if (typeof v.lead === "boolean") S.lead = v.lead; S.grown = Math.max(12, +v.grown || 0); if (Array.isArray(v.combos)) v.combos.forEach(c => S.combos.add(String(c))); if (typeof v.band === "boolean") S.band = v.band; if (typeof v.song === "boolean") S.song = v.song; } } catch(e){}
-const saveState = () => { try { localStorage.setItem("monster-jam-511-v23", JSON.stringify({isle:S.isle.k, songK:S.songK, songsOpen:[...S.songsOpen], recipes:[...S.recipes], missions:[...S.missions], dice:S.dice, stars:S.stars, view:S.view, tempo:S.tempo, lead:S.lead, grown:S.grown, combos:[...S.combos], band:S.band, song:S.song})); } catch(e){} };
+try { const v = JSON.parse(localStorage.getItem("monster-jam-511-v24") || "null"); if (v){ if (ISLE[v.isle]) S.isle = ISLE[v.isle]; if (v.songK && typeof v.songK === "object") S.songK = v.songK; ["songsOpen","recipes","missions"].forEach(f => { if (Array.isArray(v[f])) v[f].forEach(x => S[f].add(String(x))); }); S.dice = +v.dice || 0; S.stars = +v.stars || 0; if (v.view === "stage" || v.view === "island") S.view = v.view; if (TEMPOS[v.tempo]) S.tempo = v.tempo; if (typeof v.lead === "boolean") S.lead = v.lead; S.grown = Math.max(12, +v.grown || 0); if (Array.isArray(v.combos)) v.combos.forEach(c => S.combos.add(String(c))); if (typeof v.band === "boolean") S.band = v.band; if (typeof v.song === "boolean") S.song = v.song; } } catch(e){}
+const saveState = () => { try { localStorage.setItem("monster-jam-511-v24", JSON.stringify({isle:S.isle.k, songK:S.songK, songsOpen:[...S.songsOpen], recipes:[...S.recipes], missions:[...S.missions], dice:S.dice, stars:S.stars, view:S.view, tempo:S.tempo, lead:S.lead, grown:S.grown, combos:[...S.combos], band:S.band, song:S.song})); } catch(e){} };
 const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const PROGS = {pop:{n:"Pop: I – V – vi – IV", maj:[0,4,5,3], min:[0,4,5,3]}, sad:{n:"Feel-good: vi – IV – I – V", maj:[5,3,0,4], min:[5,3,0,4]}, rock:{n:"Rock: I – IV – V – IV", maj:[0,3,4,3], min:[0,3,4,3]}, minor:{n:"Minor pop: i – VI – III – VII", maj:[0,5,2,6], min:[0,5,2,6]}, one:{n:"Stay on one chord", maj:[0,0,0,0], min:[0,0,0,0]}};
 const TRACKS = {}; // id -> decoded backing track
@@ -1404,6 +1465,7 @@ $("leadBtn").onclick = () => { S.lead = !S.lead; $("leadBtn").setAttribute("aria
 $("songBtn").onclick = () => { S.song = !S.song; songBars = 0; $("songBtn").setAttribute("aria-pressed", String(S.song)); $("sec").textContent = S.song ? "🎬 Song mode" : ""; saveState(); };
 $("rec").onclick = () => rec ? stopRec() : startRec();
 $("recBook").onclick = openRecipes;
+$("rotAnyway").onclick = () => document.documentElement.classList.add("portrait-ok");
 const HELP = [
  ["How to play", [
   ["Add monsters", "Tap a monster in the tray, or drag it onto the island or stage. It says hello in its real voice, then joins the song on the next bar."],
@@ -1462,7 +1524,13 @@ loadData().then(loadSongs).then(() => {
   $("band").setAttribute("aria-pressed", String(S.band)); $("songBtn").setAttribute("aria-pressed", String(S.song)); $("leadBtn").setAttribute("aria-pressed", String(S.lead));
   setCur(); renderIsles(); renderSongs(); scene(); renderDots(); renderSpots(); renderFilters(); renderTokens(); renderCombos(); renderVibe(); renderMission(); setView(S.view); renderTempo();
   $("startBtn").hidden = false; $("warmmsg").textContent = "Tap Start to tune every monster’s voice.";
-  $("startBtn").onclick = async () => { $("startBtn").hidden = true; await warmUp(); $("start").hidden = true; $("play").focus({preventScroll:true}); };
+  $("startBtn").onclick = async () => {
+    unlockIOSAudio(); ensureCtx();
+    if (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600){   // phones: go full screen and turn sideways (Android allows this; iPhones show the turn-sideways card instead)
+      try { const el = document.documentElement; if (el.requestFullscreen) await el.requestFullscreen({navigationUI:"hide"}); } catch(e){}
+      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch(e){}
+    }
+    $("startBtn").hidden = true; await warmUp(); $("start").hidden = true; $("play").focus({preventScroll:true}); };
 });
 })();
 </script>
