@@ -141,12 +141,11 @@ button{cursor:pointer}
 .rotcard p{font-family:var(--hand);font-size:1.15rem;margin:0 0 .9em}
 .rotcard svg{animation:tilt 2s ease-in-out infinite;transform-origin:50% 50%}
 @keyframes tilt{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
-@media (orientation: portrait) and (max-width: 600px) and (pointer: coarse){ :root:not(.portrait-ok) .rotate{display:flex} }
+
 /* phones held sideways: everything on one screen */
 @media (orientation: landscape) and (max-height: 520px){
-  html,body{height:100%}
-  body{padding:0;overflow:hidden}
-  .app{width:100%;height:100vh;height:100dvh;display:flex;flex-direction:column;font-size:9.5px;border:0;border-radius:0;box-shadow:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+  body{padding:0}
+  .app{width:100%;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;font-size:9.5px;border:0;border-radius:0;box-shadow:none;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
   .stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:.35em .6em 0}
   .top{flex-wrap:nowrap;overflow-x:auto;gap:.35em;margin-bottom:.25em;scrollbar-width:none}
   .top::-webkit-scrollbar,.row2::-webkit-scrollbar,.tokens::-webkit-scrollbar{display:none}
@@ -279,7 +278,16 @@ button{cursor:pointer}
 .opt.right{background:#2FB394;color:#fff}.opt.wrong{background:#F3D4D8;text-decoration:line-through;opacity:.6}
 @media (prefers-reduced-motion: reduce){.stage.bonus .scene{animation:none}}
 @media (max-width:640px){
-  body{padding:4px}
+  body{padding:0}
+  .app{border-radius:0;border-width:0;box-shadow:none}
+  .dots{display:none}
+  .sec{min-height:0;margin:0}
+  .vibe small{display:none}
+  .vibe{grid-template-columns:auto 1fr;padding:.15em .5em}
+  .songcard{padding:.1em .6em .15em}
+  .mission{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:.15em .6em}
+  .trayhead h2{display:none}
+  .trayhead{margin-bottom:.3em}
   .app{font-size:11px;border-radius:14px;box-shadow:0 3px 0 #2F2A33}
   .stage{padding:.6em .6em 0}
   .top{flex-wrap:wrap;gap:.4em;padding-bottom:.2em}
@@ -296,7 +304,7 @@ button{cursor:pointer}
   .songs > *{flex:0 0 auto}
   .vibe{grid-template-columns:auto 1fr}
   .vibe small{max-width:none}
-  .island{height:18.5em;margin:.4em -.6em 0}
+  .island{flex:0 0 auto;height:17.5em;margin:.3em -.6em 0}
   .imon{width:6.2em}.imon .mon .fig{height:6em}.imon .mon .fig img{max-height:6em}.imon .tagname{font-size:.85em}
   .ihint{white-space:normal;width:90%;text-align:center;font-size:.95em}
   .spots{gap:.3em;min-height:0}
@@ -559,7 +567,7 @@ iconize(document.body);
 /* ---------- storage: IndexedDB keeps edits + uploaded sounds on this device ---------- */
 const DB = (() => {
   let p = null;
-  const open = () => p || (p = new Promise((res) => { try { const r = indexedDB.open("monster-jam-511-v24", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch(e){ res(null); } }));
+  const open = () => p || (p = new Promise((res) => { try { const r = indexedDB.open("monster-jam-511-v25", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => res(null); } catch(e){ res(null); } }));
   const tx = async (mode, fn) => { const db = await open(); if (!db) return null; return new Promise(res => { try { const t = db.transaction("kv", mode), s = t.objectStore("kv"), q = fn(s); t.oncomplete = () => res(q && q.result); t.onerror = () => res(null); } catch(e){ res(null); } }); };
   return { get: k => tx("readonly", s => s.get(k)), set: (k, v) => tx("readwrite", s => s.put(v, k)), del: k => tx("readwrite", s => s.delete(k)) };
 })();
@@ -740,8 +748,8 @@ function slotPlan(s, k){
 
 /* ---------- state ---------- */
 const S = {isle:ISLES[0], songK:{}, songsOpen:new Set(ISLES.map(I => SONGS[I.k][0].k)), slots:Array(SPOTS).fill(null), playing:false, band:true, song:false, filter:"all", combos:new Set(), recipes:new Set(), missions:new Set(), dice:0, stars:0, bonus:null, view:"island", tempo:"fast", lead:true, grown:12};
-try { const v = JSON.parse(localStorage.getItem("monster-jam-511-v24") || "null"); if (v){ if (ISLE[v.isle]) S.isle = ISLE[v.isle]; if (v.songK && typeof v.songK === "object") S.songK = v.songK; ["songsOpen","recipes","missions"].forEach(f => { if (Array.isArray(v[f])) v[f].forEach(x => S[f].add(String(x))); }); S.dice = +v.dice || 0; S.stars = +v.stars || 0; if (v.view === "stage" || v.view === "island") S.view = v.view; if (TEMPOS[v.tempo]) S.tempo = v.tempo; if (typeof v.lead === "boolean") S.lead = v.lead; S.grown = Math.max(12, +v.grown || 0); if (Array.isArray(v.combos)) v.combos.forEach(c => S.combos.add(String(c))); if (typeof v.band === "boolean") S.band = v.band; if (typeof v.song === "boolean") S.song = v.song; } } catch(e){}
-const saveState = () => { try { localStorage.setItem("monster-jam-511-v24", JSON.stringify({isle:S.isle.k, songK:S.songK, songsOpen:[...S.songsOpen], recipes:[...S.recipes], missions:[...S.missions], dice:S.dice, stars:S.stars, view:S.view, tempo:S.tempo, lead:S.lead, grown:S.grown, combos:[...S.combos], band:S.band, song:S.song})); } catch(e){} };
+try { const v = JSON.parse(localStorage.getItem("monster-jam-511-v25") || "null"); if (v){ if (ISLE[v.isle]) S.isle = ISLE[v.isle]; if (v.songK && typeof v.songK === "object") S.songK = v.songK; ["songsOpen","recipes","missions"].forEach(f => { if (Array.isArray(v[f])) v[f].forEach(x => S[f].add(String(x))); }); S.dice = +v.dice || 0; S.stars = +v.stars || 0; if (v.view === "stage" || v.view === "island") S.view = v.view; if (TEMPOS[v.tempo]) S.tempo = v.tempo; if (typeof v.lead === "boolean") S.lead = v.lead; S.grown = Math.max(12, +v.grown || 0); if (Array.isArray(v.combos)) v.combos.forEach(c => S.combos.add(String(c))); if (typeof v.band === "boolean") S.band = v.band; if (typeof v.song === "boolean") S.song = v.song; } } catch(e){}
+const saveState = () => { try { localStorage.setItem("monster-jam-511-v25", JSON.stringify({isle:S.isle.k, songK:S.songK, songsOpen:[...S.songsOpen], recipes:[...S.recipes], missions:[...S.missions], dice:S.dice, stars:S.stars, view:S.view, tempo:S.tempo, lead:S.lead, grown:S.grown, combos:[...S.combos], band:S.band, song:S.song})); } catch(e){} };
 const NOTE_NAMES = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
 const PROGS = {pop:{n:"Pop: I – V – vi – IV", maj:[0,4,5,3], min:[0,4,5,3]}, sad:{n:"Feel-good: vi – IV – I – V", maj:[5,3,0,4], min:[5,3,0,4]}, rock:{n:"Rock: I – IV – V – IV", maj:[0,3,4,3], min:[0,3,4,3]}, minor:{n:"Minor pop: i – VI – III – VII", maj:[0,5,2,6], min:[0,5,2,6]}, one:{n:"Stay on one chord", maj:[0,0,0,0], min:[0,0,0,0]}};
 const TRACKS = {}; // id -> decoded backing track
@@ -1526,10 +1534,6 @@ loadData().then(loadSongs).then(() => {
   $("startBtn").hidden = false; $("warmmsg").textContent = "Tap Start to tune every monster’s voice.";
   $("startBtn").onclick = async () => {
     unlockIOSAudio(); ensureCtx();
-    if (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600){   // phones: go full screen and turn sideways (Android allows this; iPhones show the turn-sideways card instead)
-      try { const el = document.documentElement; if (el.requestFullscreen) await el.requestFullscreen({navigationUI:"hide"}); } catch(e){}
-      try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape"); } catch(e){}
-    }
     $("startBtn").hidden = true; await warmUp(); $("start").hidden = true; $("play").focus({preventScroll:true}); };
 });
 })();
